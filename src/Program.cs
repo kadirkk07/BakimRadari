@@ -86,7 +86,8 @@ if (File.Exists("web/index.html"))
         .Replace("/*STYLE*/", File.ReadAllText("web/stil.css"))
         .Replace("/*MODEL*/", veriJson)
         .Replace("/*ENGINE*/", File.ReadAllText("web/hesap.js"))
-        .Replace("/*APP*/", File.ReadAllText("web/panel.js"));
+        .Replace("/*APP*/", File.ReadAllText("web/panel.js"))
+        .Replace("/*CSV*/", JsonSerializer.Serialize(File.ReadAllText("veri/ornek.csv")));
     File.WriteAllText("BakimRadari.html", html);
     Console.WriteLine("Çevrimdışı uygulama hazır. BakimRadari.html");
 }

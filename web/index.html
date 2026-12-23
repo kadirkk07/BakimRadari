@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Bakım Radarı · Makine ölçümleri</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#sira" aria-label="Bakım Radarı ana sayfa">
+<svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+<rect width="40" height="40" rx="12" fill="#0c3339"/><g transform="translate(20 20)" stroke="#71efd0" stroke-width="2.2"><path d="M13 0A13 13 0 1 1 0-13M7 0A7 7 0 1 1 0-7"/><path d="M0 0 10-10" stroke-linecap="round"/><circle r="1.7" fill="#71efd0"/></g></svg>
+Bakım Radarı</a>
+<nav aria-label="Ana menü">
+<a href="#sira" data-icon="liste">Bakım sırası</a>
+<a href="#sim" data-icon="ayar">Simülatör</a>
+<a href="#rapor" data-icon="grafik">Model raporu</a>
+</nav>
+<span class="offline"><i></i>Yerel model</span>
+</div></header>
+<main class="wrap">
+<section id="sira" hidden>
+<div class="heading"><div><h1>Bakım öncelikleri</h1><p id="kaynak"></p></div>
+<div class="actions"><button id="yukle" data-icon="yukle">CSV yükle</button><button class="primary" id="indir" data-icon="indir">Raporu indir</button></div></div>
+<div class="overview">
+<div class="hero">
+<svg class="motor" viewBox="0 0 360 240" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#8be6da" opacity=".32"/></pattern>
+ <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2b6868"/><stop offset=".57" stop-color="#185055"/><stop offset="1" stop-color="#0b303c"/></linearGradient>
+ <g id="fin"><path d="M126 74h97l12 4v3H137l-11-4Z" fill="#1c565b"/></g>
+</defs>
+<rect width="360" height="240" fill="url(#dots)"/>
+<g stroke="#74ddce" stroke-width=".8" opacity=".55" stroke-dasharray="4 5"><path d="M14 158 346 79M114 230V22M10 190 302 120M284 13v199"/></g>
+<g transform="translate(-3 11) rotate(-13 173 122)" stroke="#79d6c6" stroke-width="1.2" stroke-linejoin="round">
+<path d="M115 162 249 162l19 14v7H126l-11-8Z" fill="#103e47"/><path d="M127 183v-7h141m-141 0-12-14"/>
+<path d="M223 55h34c51 0 51 112 0 112h-34" fill="url(#steel)"/>
+<path d="M238 55c49 0 49 112 0 112M246 55c50 0 50 112 0 112"/>
+<path d="M119 49h105c52 0 52 124 0 124H119" fill="url(#steel)"/>
+<g opacity=".94"><use href="#fin" y="-14"/><use href="#fin" y="-5"/><use href="#fin" y="5"/><use href="#fin" y="16"/><use href="#fin" y="28"/><use href="#fin" y="40"/><use href="#fin" y="52"/><use href="#fin" y="63"/><use href="#fin" y="73"/><use href="#fin" y="82"/></g>
+<path d="M151 51V30l42 0 13 9v20h-43Z" fill="#20595d"/><path d="M151 30l12 9h43m-43 0v20"/><circle cx="184" cy="49" r="5" fill="#143941"/>
+<path d="M108 47h17c54 0 54 128 0 128h-17" fill="url(#steel)"/><ellipse cx="109" cy="111" rx="43" ry="64" fill="#164650"/><ellipse cx="109" cy="111" rx="37" ry="56"/><ellipse cx="109" cy="111" rx="31" ry="47"/>
+<path d="M103 64v94m12-94v94m-35-67 58 40m-58 0 58-40"/>
+<ellipse cx="107" cy="111" rx="19" ry="29" fill="#143b46"/><ellipse cx="107" cy="111" rx="14" ry="22"/>
+<path d="M104 98H43v26h61c13 0 13-26 0-26Z" fill="url(#steel)"/><ellipse cx="43" cy="111" rx="9" ry="13" fill="#1c5057"/><path d="M52 104h48"/>
+<path d="M140 178h35v-15h-18l-17 8zm69 0h34v-15h-18l-16 8z" fill="#1c5057"/>
+</g>
+<g stroke="#89f5da"><path d="M220 95 261 35h67M103 173 79 211H22"/><circle cx="220" cy="95" r="4" fill="#89f5da"/><circle cx="220" cy="95" r="10" opacity=".48"/><circle cx="103" cy="173" r="4" fill="#89f5da"/></g>
+</svg>
+<div class="hero-content">
+<div class="eyebrow"><span class="lamp"></span>İnceleme bekleyen</div>
+<div class="total"><strong id="bekleyen">–</strong><span>ölçüm</span></div>
+<div class="breakdown"><div><b id="alarm">–</b>Eşiğe ulaşan</div><div><b id="incelendi">–</b>İncelenen alarm</div></div>
+</div></div>
+<div class="card threshold" id="esikKutusu"></div>
+</div>
+<div class="card queue">
+<div class="toolbar">
+<div class="tabs" id="filtreler" aria-label="Kayıt filtresi">
+<button data-filter="all">Tümü</button><button data-filter="open">Bekleyen</button><button data-filter="done">İncelenen</button>
+</div>
+<div class="search">
+<select id="tipSec" aria-label="Ürün tipi"><option value="">Tüm tipler</option><option value="L">L tipi</option><option value="M">M tipi</option><option value="H">H tipi</option></select>
+<label><span data-icon="ara"></span><input type="search" id="ara" placeholder="Ölçüm no. ara" aria-label="Ölçüm numarası ara"></label>
+</div></div>
+<div class="tablewrap"><table>
+<thead><tr><th>Ölçüm</th><th>Tip</th><th>Devir <small>rpm</small></th><th>Tork <small>Nm</small></th><th>Aşınma <small>dk</small></th><th><button class="link" id="sirala">Risk skoru ↓</button></th><th>Durum</th><th><span class="sr">Detay</span></th></tr></thead>
+<tbody id="satirlar"></tbody>
+</table></div>
+<div class="pages"><span id="sayi"></span><div><button id="geri" aria-label="Önceki sayfa">‹</button><span id="sayfa"></span><button id="ileri" aria-label="Sonraki sayfa">›</button></div></div>
+</div>
+<div class="under"><span>Her satır tek bir ölçümdür. Öncelik, model skoruna göre sıralanır.</span><button class="link" id="temizle">İnceleme işaretlerini temizle</button></div>
+</section>
+<section id="sim" hidden>
+<div class="heading"><div><h1>Ölçüm simülatörü</h1><p>Bir kaydı seçin, koşulları değiştirin ve iki skoru karşılaştırın.</p></div>
+<button id="don" data-icon="liste">Bakım sırasına dön</button></div>
+<div class="duo">
+<div class="card pad">
+<div class="line"><h2 id="simBaslik">Sensör değerleri</h2><button id="sifirla" class="link" data-icon="geri">İlk değerlere dön</button></div>
+<div class="opts" id="ornekler"><button data-case="dusuk">Düşük skor</button><button data-case="sinir">Eşiğe yakın</button><button data-case="yuksek">Yüksek skor</button></div>
+<div class="line types"><span>Ürün tipi</span><div class="tabs" id="tipler"><button data-type="L">L</button><button data-type="M">M</button><button data-type="H">H</button></div></div>
+<div id="alanlar"></div>
+</div>
+<div class="stack">
+<div class="card pad score">
+<div class="line"><h2>Modelin tahmini</h2><span class="tag" id="karar"></span></div>
+<div class="gauge">
+<svg viewBox="0 0 280 155" aria-hidden="true">
+<path d="M20 136A120 120 0 0 1 260 136" stroke="#e7efef" fill="none" stroke-width="17" stroke-linecap="round"/>
+<path id="gaugeBar" d="M20 136A120 120 0 0 1 260 136" pathLength="100" stroke="currentColor" fill="none" stroke-width="17" stroke-linecap="round"/>
+<path id="gaugeMark" d="M20 123v26" stroke="#162e36" stroke-width="3"/>
+</svg>
+<div><strong id="risk">–</strong><span>Risk skoru</span></div>
+</div>
+<p id="karsilastir"></p>
+<p id="simHata" role="alert"></p>
+<div class="vals"><div>Isı farkı<b id="fark"></b></div><div>Güç<b id="guc"></b></div><div>Tork × aşınma<b id="yuk"></b></div></div>
+</div>
+<div class="card pad">
+<h2 id="orijinal"></h2><p id="gercek"></p>
+<button class="primary" id="isaretle"></button>
+</div>
+</div>
+</div>
+<p class="note">Simülasyondaki değişiklikler kaynak satırın üzerine yazılmaz. Uzak değer birleşimleri eğitim verisinde bulunmayabilir. Skor, arızanın ne zaman gerçekleşeceğini göstermez.</p>
+</section>
+<section id="rapor" hidden>
+<div class="heading"><div><h1>Model raporu</h1><p>FastTree · Etiketli test kümesi üzerinde ölçülen sonuçlar</p></div><a href="#sira" class="btn" data-icon="liste">Bakım sırasına dön</a></div>
+<div class="report">
+<div class="card pad"><h2>Test sonuçları</h2><p id="testBilgi"></p><div class="matrix" id="matris"></div><p id="yorum"></p></div>
+<div class="card threshold" id="raporEsik"></div>
+</div>
+<div class="duo below">
+<div class="card pad"><h2>Eğitimden teste</h2><div class="split" id="bolum"></div><div id="veriler"></div><p id="taban"></p></div>
+<div class="card pad"><h2>Model nasıl karar veriyor?</h2><p>Ürün tipi, iki sıcaklık, devir, tork ve takım aşınmasına üç hesap eklenir. Bunlar sıcaklık farkı, mekanik güç ve tork ile aşınmanın çarpımıdır.</p><p>ML.NET FastTree bu değerleri karar ağaçlarında işler. Ağaçların ortak sonucu 0–100 arası bir skora dönüştürülür. Eşiğe ulaşan ölçüm inceleme sırasına girer.</p><p id="auc"></p><p id="secim"></p></div>
+</div>
+</section>
+</main>
+<footer class="wrap"><span>Bakım Radarı &nbsp; / &nbsp; ML.NET FastTree</span><span><a href="https://doi.org/10.24432/C5HS5C" rel="noopener" target="_blank">UCI AI4I 2020</a> · Sentetik veri · Eğitim amaçlı</span></footer>
+<dialog id="aktar"><form method="dialog"><div class="line"><h2>Ölçümleri içe aktar</h2><button aria-label="Kapat">×</button></div></form>
+<p>En fazla 2.000 satırlık CSV seçin. Dosya tarayıcıda işlenir. Yüklenen liste, sayfayı yenileyince temizlenir.</p>
+<button id="ornegiAl" class="link" data-icon="indir">Örnek CSV indir</button>
+<input type="file" id="dosya" accept=".csv,text/csv" aria-label="CSV dosyası seç">
+<p id="dosyaHata" role="alert"></p>
+<button id="oku" class="primary">Analiz et</button>
+</dialog>
+<dialog id="onay"><h2>İnceleme işaretleri temizlensin mi?</h2><p>Yalnızca açık listenin işaretleri kaldırılır. Ölçümler değişmez.</p><form method="dialog" class="actions"><button value="iptal">Vazgeç</button><button class="primary" value="sil">Temizle</button></form></dialog>
+<div id="mesaj" role="status" hidden></div>
+<script>
+const Model = /*MODEL*/;
+/*ENGINE*/
+/*APP*/
+</script>
+</body></html>
