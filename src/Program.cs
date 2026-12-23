@@ -5,8 +5,12 @@ using Microsoft.ML;
 using Microsoft.ML.Trainers.FastTree;
 
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
-if (File.Exists("BakimRadari.csproj")) Directory.SetCurrentDirectory("..");
-if (!File.Exists("src/BakimRadari.csproj"))
+// IDE ile terminalin farklı çalışma dizinlerinde aynı kaynakları bul.
+var kok = new DirectoryInfo(AppContext.BaseDirectory);
+while (kok != null && !File.Exists(Path.Combine(kok.FullName, "src", "BakimRadari.csproj")))
+    kok = kok.Parent;
+if (kok != null) Directory.SetCurrentDirectory(kok.FullName);
+else if (!File.Exists("src/BakimRadari.csproj"))
     throw new InvalidOperationException("Komutu proje ana dizininden çalıştırın.");
 
 const int tohum = 42;

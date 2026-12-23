@@ -200,7 +200,7 @@ function esikAyarla(n){
 }
 function rapor(){
  const m=Hesap.say(Model.kayitlar,esik);
- yaz('testBilgi',(harici?'Yüklenen CSV bu rapora dahil edilmez. ':'')+'Bir hücreye tıklayarak örnek bir test kaydını açabilirsiniz.');
+ yaz('testBilgi',(harici?'Bu raporda yalnızca test kayıtları var. Bir örnek açıldığında CSV listesi kapanır. ':'')+'Bir hücreye tıklayarak örnek bir test kaydını açabilirsiniz.');
  $('matris').innerHTML=[['tp','Yakalanan arıza'],['fp','Yanlış alarm'],['fn','Kaçırılan arıza'],['tn','Doğru normal']].map(([k,ad])=>
    '<button data-key="'+k+'" '+(m[k]?'':'disabled')+'><b>'+sayi(m[k])+'</b>'+ad+'</button>').join('');
  yaz('yorum',sayi(R.test.toplam)+' test ölçümünde '+R.test.ariza+' arıza var. Eşik %'+esik+' iken '+(m.tp+m.fp)+' alarm üretiliyor. Bunların '+m.fp+' tanesi yanlış alarm.');
