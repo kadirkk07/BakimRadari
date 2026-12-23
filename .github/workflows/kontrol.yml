@@ -1,0 +1,35 @@
+name: Model ve uygulama denetimi
+on:
+  push:
+    paths:
+      - 'src/**'
+      - 'web/**'
+      - 'tests/**'
+      - 'veri/**'
+      - '.github/workflows/kontrol.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: ML.NET ile eğit, kaydet ve yeniden yükle
+        run: dotnet run --project src -c Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BakimRadari-Model
+          path: |
+            artifacts/model.zip
+            docs/sonuclar.json
+            veri/ai4i2020.csv
