@@ -16,7 +16,7 @@ Bir vardiya sonunda önünüzde 1.500 ölçüm olsa önce hangisine bakardınız
 
 GitHub'ın dosya görünümü HTML kaynak kodunu gösterir. Uygulamayı denemek için bilgisayarınıza indirdiğiniz ana klasördeki dosyayı açın. `web/index.html` ise derleme sırasında doldurulan şablondur.
 
-## Bir dakikada deneyin
+## DENEME
 
 - **Bakım sırası** ekranında ilk kaydı açın ve **İncelendi olarak işaretle** düğmesine basın. Listeye dönünce bekleyen sayısı bir azalır. İnceleme işareti, modelin tahminini veya test sonucunu değiştirmez.
 - **Model raporu** ekranında **Kaçırılan arıza** hücresine tıklayın. Veri setinde arızalı olduğu halde modelin eşik altında bıraktığı bir örneği inceleyin. Rapor ekranına dönüp eşiği düşürün. Kaç arızanın daha yakalandığını ve bunun kaç ek alarma yol açtığını karşılaştırın.
